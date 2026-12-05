@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Event Management & Registration Portal</title>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Favicon Icon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo" onclick="location.reload()">
+        <span class="brand-icon">🎓</span>
+        <span>CampusEvents</span>
+      </a>
+
+      <!-- View Switcher (Student View vs Organizer Portal) -->
+      <div class="nav-actions">
+        <button id="btnStudentView" class="view-btn active">
+          🎒 Student View
+        </button>
+        <button id="btnOrganizerView" class="view-btn secondary">
+          ⚙️ Organizer Portal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section & Live Portal Statistics -->
+  <section id="heroSection" class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">Official Campus Portal</span>
+      <h1>Campus Event Management & Registration</h1>
+      <p>Explore upcoming workshops, fests, technical competitions, and seminars. Book your seat with live real-time capacity tracking.</p>
+
+      <!-- Live Counters -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <h3 id="statTotalEvents">0</h3>
+          <span>Active Events</span>
+        </div>
+        <div class="stat-box">
+          <h3 id="statTotalBooked">0</h3>
+          <span>Total Registrations</span>
+        </div>
+        <div class="stat-box">
+          <h3 id="statSeatsLeft">0</h3>
+          <span>Seats Available</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- STUDENT VIEW SECTION -->
+    <section id="studentSection">
+      <!-- Filter and Search Bar -->
+      <div class="controls-bar">
+        <div class="categories">
+          <button class="category-chip active" data-category="All">All Events</button>
+          <button class="category-chip" data-category="Fest">Fests</button>
+          <button class="category-chip" data-category="Workshop">Workshops</button>
+          <button class="category-chip" data-category="Seminar">Seminars</button>
+          <button class="category-chip" data-category="Competition">Competitions</button>
+        </div>
+
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Search events by title, venue...">
+        </div>
+      </div>
+
+      <!-- Events Dynamic Grid -->
+      <div id="eventsGrid" class="events-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ORGANIZER / ADMIN DASHBOARD SECTION -->
+    <section id="organizerSection" class="organizer-panel">
+      <div class="organizer-header">
+        <div>
+          <h2>Organizer Dashboard & Seat Manager</h2>
+          <p style="color: #64748b; font-size: 0.9rem;">Manage event schedules, view registered participants, and control capacity limits.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button id="btnResetDemoData" class="view-btn secondary" title="Reload original sample data">
+            🔄 Reset Demo Data
+          </button>
+          <button id="btnOpenCreateModal" class="btn-primary">
+            ➕ Create New Event
+          </button>
+        </div>
+      </div>
+
+      <!-- Organizer Events Table -->
+      <div class="table-responsive">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Event Title & Venue</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Seats Booked / Total</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="organizerTableBody">
+            <!-- Rendered dynamically by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: STUDENT REGISTRATION FORM -->
+  <div id="registrationModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalEventTitle">Register for Event</h3>
+          <small id="modalEventMeta" style="color: #64748b;"></small>
+        </div>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="studentRegForm">
+          <input type="hidden" id="hiddenEventId">
+
+          <div class="form-group">
+            <label for="regFullName">Student Full Name *</label>
+            <input type="text" id="regFullName" required placeholder="e.g. Rahul Sharma">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regRollNo">University Roll No / ID *</label>
+              <input type="text" id="regRollNo" required placeholder="e.g. 26CS014">
+            </div>
+            <div class="form-group">
+              <label for="regBranch">Branch / Department *</label>
+              <input type="text" id="regBranch" required placeholder="e.g. Computer Science / BCA">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regSemester">Current Semester *</label>
+              <select id="regSemester" required>
+                <option value="1st Sem" selected>1st Semester</option>
+                <option value="2nd Sem">2nd Semester</option>
+                <option value="3rd Sem">3rd Semester</option>
+                <option value="4th Sem">4th Semester</option>
+                <option value="5th Sem">5th Semester</option>
+                <option value="6th Sem">6th Semester</option>
+                <option value="7th Sem">7th Semester</option>
+                <option value="8th Sem">8th Semester</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Contact Number *</label>
+              <input type="tel" id="regPhone" required placeholder="10-digit mobile number">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">College / Personal Email *</label>
+            <input type="email" id="regEmail" required placeholder="e.g. student@campus.edu">
+          </div>
+
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; font-size: 0.8rem; color: #64748b; margin-bottom: 1.25rem;">
+            ℹ️ <strong>Note:</strong> Seats are confirmed instantaneously. A downloadable & printable entry slip with a unique registration ID will be issued upon submit.
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+            Confirm & Generate Pass
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PRINTABLE CONFIRMATION SLIP / PASS -->
+  <div id="printableSlipModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Registration Confirmation Slip</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="ticket-container" id="printableTicketArea">
+          <div class="ticket-header">
+            <div class="slip-logo">🎓 Campus Event Pass</div>
+            <div class="slip-subtitle">Verified Digital Entry Confirmation</div>
+            <div class="ticket-reg-id" id="slipRegId">REG-2026-0000</div>
+          </div>
+
+          <div class="ticket-grid">
+            <div class="ticket-item">
+              <label>Event Name</label>
+              <span id="slipEventTitle">-</span>
+            </div>
+            <div class="ticket-item">
+              <label>Date & Time</label>
+              <span id="slipDateTime">-</span>
+            </div>
+            <div class="ticket-item">
+              <label>Venue</label>
+              <span id="slipVenue">-</span>
+            </div>
+            <div class="ticket-item">
+              <label>Participant Name</label>
+              <span id="slipStudentName">-</span>
+            </div>
+            <div class="ticket-item">
+              <label>Roll Number</label>
+              <span id="slipRollNo">-</span>
+            </div>
+            <div class="ticket-item">
+              <label>Branch & Semester</label>
+              <span id="slipBranchSem">-</span>
+            </div>
+            <div class="ticket-item">
+              <label>Email Address</label>
+              <span id="slipEmail">-</span>
+            </div>
+            <div class="ticket-item">
+              <label>Registration Date</label>
+              <span id="slipTimestamp">-</span>
+            </div>
+          </div>
+
+          <!-- Simulated QR Code Block -->
+          <div class="ticket-qr-area">
+            <div>
+              <strong>Entry Verification QR</strong>
+              <div class="ticket-qr-desc">Scan at event venue entry gate for attendance check-in.</div>
+            </div>
+            <div class="simulated-qr" title="Digital Security QR Pass">
+              <div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div>
+            </div>
+          </div>
+
+          <div style="text-align: center; font-size: 0.78rem; color: #94a3b8;">
+            * Please bring this printed slip or digital copy along with your college identity card.
+          </div>
+        </div>
+
+        <div class="ticket-actions">
+          <button id="btnPrintSlip" class="btn-print">
+            🖨️ Print / Save as PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CREATE NEW EVENT (ORGANIZER) -->
+  <div id="createEventModal" class="modal-overlay">
+    <div class="modal-content wide">
+      <div class="modal-header">
+        <h3>Create New Campus Event</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="createEventForm">
+          <div class="form-group">
+            <label for="evtTitle">Event Title *</label>
+            <input type="text" id="evtTitle" required placeholder="e.g. RoboWars: National Robotics Championship">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="evtCategory">Category *</label>
+              <select id="evtCategory" required>
+                <option value="Fest">Fest</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Seminar">Seminar</option>
+                <option value="Competition">Competition</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="evtCapacity">Total Seat Capacity *</label>
+              <input type="number" id="evtCapacity" min="1" max="1000" required placeholder="e.g. 50">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="evtDate">Event Date *</label>
+              <input type="date" id="evtDate" required>
+            </div>
+            <div class="form-group">
+              <label for="evtTime">Event Timing *</label>
+              <input type="text" id="evtTime" required placeholder="e.g. 10:00 AM - 02:00 PM">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="evtVenue">Venue / Hall *</label>
+              <input type="text" id="evtVenue" required placeholder="e.g. Auditorium / Computer Lab 2">
+            </div>
+            <div class="form-group">
+              <label for="evtEligibility">Eligibility Criteria</label>
+              <input type="text" id="evtEligibility" placeholder="e.g. Open to 1st & 2nd Year Students">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="evtDescription">Event Description *</label>
+            <textarea id="evtDescription" rows="3" required placeholder="Brief description of the event, rules, schedule, prizes, etc."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+            Publish Event & Open Registration
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: VIEW REGISTERED PARTICIPANTS -->
+  <div id="participantsModal" class="modal-overlay">
+    <div class="modal-content wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="participantsModalTitle">Registered Participants</h3>
+          <small id="participantsCountBadge" style="color: #4f46e5; font-weight: 600;"></small>
+        </div>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Reg ID</th>
+                <th>Student Name</th>
+                <th>Roll No</th>
+                <th>Branch & Sem</th>
+              </tr>
+            </thead>
+            <tbody id="participantsTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast-box">Notification message here</div>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Campus Event Management & Registration Portal</strong> | Designed for College Viva & Semester Project</p>
+    <p style="font-size: 0.8rem; margin-top: 4px; color: #94a3b8;">Built with Semantic HTML5, Responsive CSS3 & Vanilla JavaScript</p>
+  </footer>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
